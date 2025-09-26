@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Recipe Finder </title>
+        <link rel="stylesheet" href="/styles.css">
+    </head>
+    <body>
+        <header>
+                <h1><a href="/"> Recipe Finder </a></h1>
+                <p class="subtitle"> Random recipes and searching </p>
+        </header>
+        <main>
+
+        <% if (message) { %>
+            <p><%= message %></p>
+        <% } %>
+
+        <form action="/search" method="POST">
+            <label> Search:
+                <select name="type">
+                    <option value="name"> Name </option>
+                    <option value="ingredient"> Ingredient </option>
+                </select>
+            </label>
+            <input type="text" name="query" placeholder="Enter search term" required>
+            <button type="submit"> Search </button>
+        </form>
+
+        <p> Or get a random recipe: </p>
+        <a href="/random"><button type="button"> Random Recipe </button></a>
+        </main>
+    </body>
+  </html>
